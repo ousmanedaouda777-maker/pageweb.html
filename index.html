@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prénom Nom – Développeur web</title>
+  <meta name="description" content="Portfolio de Prénom Nom, développeur web freelance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#accueil">P. Nom</a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Changer de thème">Thème</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <h1 class="name"><span>Prénom</span><span>Nom</span></h1>
+      <p class="lead">Je conçois et développe des sites web rapides, lisibles et faciles à maintenir.</p>
+      <a class="btn" href="#contact">Me contacter</a>
+    </section>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <div class="filters" role="group" aria-label="Filtrer les projets">
+        <button class="on" data-f="all">Tous</button>
+        <button data-f="web">Sites web</button>
+        <button data-f="app">Applications</button>
+      </div>
+      <ul class="projects">
+        <li data-c="web">
+          <h3>Site d'une boulangerie</h3>
+          <p>Vitrine avec carte des produits et horaires, optimisée pour mobile.</p>
+          <span class="tags">HTML, CSS</span>
+          <a href="#">Voir le projet</a>
+        </li>
+        <li data-c="app">
+          <h3>Liste de tâches</h3>
+          <p>Application qui enregistre vos tâches dans le navigateur.</p>
+          <span class="tags">JavaScript</span>
+          <a href="#">Voir le projet</a>
+        </li>
+        <li data-c="web">
+          <h3>Portfolio de photographe</h3>
+          <p>Galerie plein écran avec chargement progressif des images.</p>
+          <span class="tags">HTML, CSS, JavaScript</span>
+          <a href="#">Voir le projet</a>
+        </li>
+        <li data-c="app">
+          <h3>Calculateur de budget</h3>
+          <p>Saisissez vos revenus et dépenses, le graphique se met à jour seul.</p>
+          <span class="tags">JavaScript</span>
+          <a href="#">Voir le projet</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos</h2>
+      <div class="about">
+        <p>Je m'appelle Prénom et je construis des sites depuis plusieurs années. Je travaille avec des artisans, des associations et des petites entreprises pour mettre leur activité en ligne.</p>
+        <ul class="skills">
+          <li>HTML et CSS</li>
+          <li>JavaScript</li>
+          <li>Accessibilité</li>
+          <li>Git et GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="form" novalidate>
+        <label>Nom <input name="nom" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Envoyer le message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Prénom Nom</footer>
+  <script src="script.js"></script>
+</body>
+</html>
