@@ -1,18 +1,93 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prénom Nom – Développeur web</title>
-  <meta name="description" content="Portfolio de Prénom Nom, développeur web freelance.">
+  <title>Ousmane DAOUDA – Développeur web</title>
+  <meta name="description" content="Portfolio d'Ousmane DAOUDA, développeur web : sites vitrines, applications et accessibilité.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --bg:#F2F6F4; --ink:#14231F; --muted:#4F625C; --line:#CAD8D2; --accent:#0F766E; --on-accent:#FFFFFF;
+      --font:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+      color-scheme:light;
+    }
+    :root[data-theme="dark"]{
+      --bg:#0E1A17; --ink:#E6F2EE; --muted:#9DB5AD; --line:#243832; --accent:#5EEAD4; --on-accent:#0E1A17;
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--font)}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    main,.top,footer{max-width:960px;margin:0 auto;padding-inline:1.5rem}
+
+    .top{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem}
+    .logo{font-weight:800;text-decoration:none}
+    nav{display:flex;gap:1.25rem;align-items:center}
+    nav a{text-decoration:none;color:var(--muted)}
+    nav a:hover{color:var(--ink)}
+    #theme,.filters button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.25rem .9rem;cursor:pointer}
+    #theme:hover,.filters button:hover{border-color:var(--accent)}
+
+    section{padding-block:4rem;border-top:1px solid var(--line)}
+    .hero{border-top:0;padding-block:5rem 6rem}
+    .name{margin:0 0 1.5rem;font-weight:800;font-size:clamp(3rem,14vw,9rem);line-height:.9;letter-spacing:-.04em;display:flex;flex-direction:column}
+    .name span:last-child{color:var(--accent);margin-left:.4em}
+    .name span{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+    .name span:last-child{animation-delay:.12s}
+    @keyframes rise{from{opacity:0;transform:translateY(1.5rem)}to{opacity:1;transform:none}}
+    .lead{max-width:32ch;font-size:1.35rem;color:var(--muted);margin:0 0 2rem}
+
+    .btn{display:inline-block;background:var(--accent);color:var(--on-accent);font:600 1rem var(--font);text-decoration:none;border:0;border-radius:6px;padding:.8rem 1.4rem;cursor:pointer}
+    .btn:hover{filter:brightness(1.1)}
+
+    h2{font-size:2rem;margin:0 0 1.5rem;letter-spacing:-.02em}
+    h3{margin:0;font-size:1.2rem}
+    .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+    .filters .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+    .projects{list-style:none;margin:0;padding:0}
+    .projects li{display:grid;grid-template-columns:1fr 2fr;gap:.25rem 2rem;align-content:start;padding:1.5rem 0;border-top:1px solid var(--line)}
+    .projects li:last-child{border-bottom:1px solid var(--line)}
+    .projects li[hidden]{display:none}
+    .projects h3,.projects .tags{grid-column:1}
+    .projects p{grid-column:2;grid-row:1 / span 2;margin:0;color:var(--muted)}
+    .tags{font-size:.9rem;color:var(--accent)}
+
+    .about{display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+    .about p{margin:0;max-width:60ch}
+    .skills{list-style:none;margin:0;padding:0}
+    .skills li{padding:.4rem 0;border-bottom:1px solid var(--line)}
+
+    .intro{margin:0 0 1.5rem;color:var(--muted)}
+    form{display:grid;gap:1rem;max-width:520px}
+    label{display:grid;gap:.35rem;font-weight:600}
+    input,textarea{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink)}
+    input:focus,textarea:focus{border-color:var(--accent)}
+    #status{margin:0;min-height:1.5em;color:var(--muted)}
+    footer{padding-block:2rem;color:var(--muted);border-top:1px solid var(--line)}
+
+    @media (max-width:700px){
+      .projects li{grid-template-columns:1fr}
+      .projects h3,.projects .tags,.projects p{grid-column:1;grid-row:auto}
+      .projects p{margin-top:.5rem}
+      .about{grid-template-columns:1fr}
+      nav{gap:.8rem;font-size:.95rem}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .name span{animation:none}
+    }
+  </style>
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="#accueil">P. Nom</a>
+    <a class="logo" href="#accueil">O. Daouda</a>
     <nav aria-label="Navigation principale">
       <a href="#projets">Projets</a>
       <a href="#apropos">À propos</a>
@@ -23,8 +98,8 @@
 
   <main>
     <section id="accueil" class="hero">
-      <h1 class="name"><span>Prénom</span><span>Nom</span></h1>
-      <p class="lead">Je conçois et développe des sites web rapides, lisibles et faciles à maintenir.</p>
+      <h1 class="name"><span>Ousmane</span><span>DAOUDA</span></h1>
+      <p class="lead">Développeur web. Je crée des sites rapides, clairs et faciles à mettre à jour.</p>
       <a class="btn" href="#contact">Me contacter</a>
     </section>
 
@@ -38,27 +113,23 @@
       <ul class="projects">
         <li data-c="web">
           <h3>Site d'une boulangerie</h3>
-          <p>Vitrine avec carte des produits et horaires, optimisée pour mobile.</p>
           <span class="tags">HTML, CSS</span>
-          <a href="#">Voir le projet</a>
+          <p>Site vitrine avec la carte des produits, les horaires et un plan d'accès. Pensé d'abord pour le téléphone, où viennent la plupart des clients.</p>
         </li>
         <li data-c="app">
           <h3>Liste de tâches</h3>
-          <p>Application qui enregistre vos tâches dans le navigateur.</p>
           <span class="tags">JavaScript</span>
-          <a href="#">Voir le projet</a>
+          <p>Application qui permet d'ajouter, de cocher et de supprimer des tâches. Tout est enregistré dans le navigateur, sans compte à créer.</p>
         </li>
         <li data-c="web">
           <h3>Portfolio de photographe</h3>
-          <p>Galerie plein écran avec chargement progressif des images.</p>
           <span class="tags">HTML, CSS, JavaScript</span>
-          <a href="#">Voir le projet</a>
+          <p>Galerie de photos en grand format avec chargement progressif, pour que la page reste rapide même avec beaucoup d'images.</p>
         </li>
         <li data-c="app">
           <h3>Calculateur de budget</h3>
-          <p>Saisissez vos revenus et dépenses, le graphique se met à jour seul.</p>
           <span class="tags">JavaScript</span>
-          <a href="#">Voir le projet</a>
+          <p>L'utilisateur saisit ses revenus et ses dépenses, et le total mensuel se met à jour en direct.</p>
         </li>
       </ul>
     </section>
@@ -66,7 +137,7 @@
     <section id="apropos">
       <h2>À propos</h2>
       <div class="about">
-        <p>Je m'appelle Prénom et je construis des sites depuis plusieurs années. Je travaille avec des artisans, des associations et des petites entreprises pour mettre leur activité en ligne.</p>
+        <p>Je m'appelle Ousmane et je développe des sites web. Je travaille avec des artisans, des associations et des petites entreprises qui veulent une présence en ligne simple et efficace. Chaque site que je livre est testé sur mobile et utilisable au clavier.</p>
         <ul class="skills">
           <li>HTML et CSS</li>
           <li>JavaScript</li>
@@ -78,6 +149,7 @@
 
     <section id="contact">
       <h2>Contact</h2>
+      <p class="intro">Un projet en tête ? Écrivez-moi, je vous réponds rapidement.</p>
       <form id="form" novalidate>
         <label>Nom <input name="nom" required autocomplete="name"></label>
         <label>Email <input name="email" type="email" required autocomplete="email"></label>
@@ -88,7 +160,51 @@
     </section>
   </main>
 
-  <footer>© <span id="year"></span> Prénom Nom</footer>
-  <script src="script.js"></script>
+  <footer>© <span id="year"></span> Ousmane DAOUDA</footer>
+
+  <script>
+    // Année du pied de page
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Thème clair / sombre (mémorisé dans le navigateur)
+    const root = document.documentElement;
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+
+    document.getElementById('theme').addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // Filtre des projets
+    const buttons = document.querySelectorAll('.filters button');
+    const items = document.querySelectorAll('.projects li');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.toggle('on', b === btn));
+      items.forEach(li => {
+        li.hidden = btn.dataset.f !== 'all' && li.dataset.c !== btn.dataset.f;
+      });
+    }));
+
+    // Formulaire : ouvre l'application mail (aucun serveur nécessaire sur GitHub Pages)
+    const EMAIL = 'ousmanedaouda762@gmail.com';
+    const form = document.getElementById('form');
+    const status = document.getElementById('status');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        status.textContent = 'Remplissez tous les champs avec un email valide.';
+        return;
+      }
+      const d = new FormData(form);
+      const subject = encodeURIComponent('Message de ' + d.get('nom'));
+      const body = encodeURIComponent(d.get('message') + '\n\n' + d.get('email'));
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      status.textContent = 'Votre application mail va s’ouvrir.';
+    });
+  </script>
 </body>
 </html>
